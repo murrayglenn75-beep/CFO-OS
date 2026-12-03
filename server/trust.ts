@@ -577,6 +577,9 @@ export function buildTrustEnvelope(
       q,
     );
 
+  const isCloseReview =
+    /\b(?:close|exceptions?|reconcil\w*)\b/.test(q);
+
   let status: TrustStatus =
     'VERIFIED';
 
@@ -609,7 +612,8 @@ export function buildTrustEnvelope(
   if (
     isEbitda ||
     isRevenue ||
-    isBoard
+    isBoard ||
+    isCloseReview
   ) {
     status =
       'REVIEW_REQUIRED';
