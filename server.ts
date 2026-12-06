@@ -4,6 +4,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import Anthropic from '@anthropic-ai/sdk';
+import { DEMO_OPEN_CLOSE_EXCEPTIONS } from './server/demo-close';
 
 import {
   appendAuditEvent,
@@ -422,16 +423,10 @@ app.post(
         body.sourceAgreement,
       );
 
-    const unresolvedExceptions =
-      Number(
-        body.unresolvedExceptions,
-      );
-
     if (
       ![
         evidenceQuality,
         sourceAgreement,
-        unresolvedExceptions,
       ].every(
         Number.isFinite,
       )
@@ -460,7 +455,7 @@ app.post(
 
         sourceAgreement,
 
-        unresolvedExceptions,
+        unresolvedExceptions: DEMO_OPEN_CLOSE_EXCEPTIONS,
       });
 
     appendAuditEvent(
@@ -1071,7 +1066,7 @@ async function start() {
   app.listen(
     PORT,
 
-    '0.0.0.0',
+    process.env.HOST || '0.0.0.0',
 
     () => {
       console.log(

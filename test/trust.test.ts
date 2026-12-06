@@ -436,3 +436,14 @@ test('invalid authorization evidence fails closed', () => {
     'BLOCKED',
   );
 });
+test('open reconciliation questions report unresolved exceptions and require review', () => {
+  const trust = buildTrustEnvelope(
+    'What reconciliation exceptions are open in the May close?',
+    'LOW',
+    0,
+  );
+
+  assert.equal(trust.status, 'REVIEW_REQUIRED');
+  assert.equal(trust.unresolvedExceptions, 2);
+  assert.equal(trust.actionStatus, 'HUMAN_APPROVAL_REQUIRED');
+});
