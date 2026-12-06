@@ -128,9 +128,6 @@ export const TrustSecurity:
 
                     sourceAgreement:
                       86,
-
-                    unresolvedExceptions:
-                      2,
                   }),
               },
             );

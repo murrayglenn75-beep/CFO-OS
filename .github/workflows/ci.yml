@@ -53,3 +53,11 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Synthetic metric and PMO research pilots
+        run: |
+          node --test research/test_metric_ontology.mjs
+          python3 -m unittest discover -s research -p test_pmo_3x3.py
+
+      - name: Built-server synthetic month-close
+        run: node --test test/synthetic-month-close.test.mjs

@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { DEMO_OPEN_CLOSE_EXCEPTIONS } from './demo-close';
 
 export type TrustStatus =
   | 'VERIFIED'
@@ -625,7 +626,7 @@ export function buildTrustEnvelope(
       86;
 
     unresolvedExceptions =
-      2;
+      DEMO_OPEN_CLOSE_EXCEPTIONS;
 
     actionStatus =
       'HUMAN_APPROVAL_REQUIRED';
@@ -659,7 +660,7 @@ export function buildTrustEnvelope(
       82;
 
     unresolvedExceptions =
-      2;
+      DEMO_OPEN_CLOSE_EXCEPTIONS;
 
     actionStatus =
       'HUMAN_APPROVAL_REQUIRED';

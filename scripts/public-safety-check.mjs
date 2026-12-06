@@ -17,6 +17,7 @@ const textExts =
     '.tsx',
     '.js',
     '.mjs',
+    '.py',
     '.cjs',
     '.json',
     '.md',
